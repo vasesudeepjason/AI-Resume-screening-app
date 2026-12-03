@@ -1,0 +1,27 @@
+Data Analyst, Growth and Retention
+Larkspur Home (online homeware retailer)
+
+About us
+Larkspur Home sells furniture and homeware online to customers across Europe. We are a team of 180 people and growing.
+
+What you will do
+- Write SQL queries against our customer and order data to answer questions from the marketing, product and operations teams.
+- Build and maintain dashboards in Tableau or Power BI that track revenue, retention and customer lifetime value.
+- Design and analyse A/B tests on the website and in our emails, and explain the results to non-technical colleagues.
+- Build a customer segmentation by behaviour and value so that marketing can target the right groups.
+- Use Python (pandas) to clean data and automate recurring reports.
+- Present findings and recommendations to stakeholders, including senior management.
+
+What we are looking for
+- 3+ years of experience in a data analyst or similar role.
+- Strong SQL and a good working knowledge of Python.
+- A solid grounding in statistics, including hypothesis testing.
+- Experience with a dashboard tool such as Tableau or Power BI.
+- Clear written and spoken communication.
+
+Nice to have
+- Experience in e-commerce or retail.
+- Forecasting or predictive modelling experience.
+
+What we offer
+- Hybrid working, 28 days of holiday and a learning allowance.

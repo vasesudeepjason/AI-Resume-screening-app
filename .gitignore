@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: the API key lives in .env, and the submission zip carries a copy of it
+.env
+*.zip
+
+# Large local resume collection (2.3 GB), not part of the app
+Resumes PDF/
+
+# Local editor and assistant settings
+.claude/

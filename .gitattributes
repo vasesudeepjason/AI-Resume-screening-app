@@ -1,0 +1,4 @@
+# Keep the start scripts runnable on the system they are for, whatever
+# system the repository is downloaded on.
+*.bat text eol=crlf
+*.sh  text eol=lf

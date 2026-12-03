@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Screening by Shreshta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..800&display=swap">
+  <link rel="stylesheet" href="/static/styles.css?v=10">
+</head>
+<body>
+  <div class="app" id="app" data-nav="full" data-inspector="closed">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/overview" aria-label="CV Screening by Shreshta: overview">
+        <span class="brand-text"><b>CV Screening</b><small>by Shreshta</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Modules"></nav>
+      <div class="side-foot">
+        <div class="status" id="badge-embed"><i></i><span>Meaning model: loading</span></div>
+        <a class="status" id="badge-llm" href="#/settings"><i></i><span>LLM: checking</span></a>
+        <button class="nav-item" id="rail-btn" type="button" aria-label="Collapse the sidebar" title="Collapse the sidebar"><span data-ic="collapse"></span><span class="label">Collapse</span></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" data-ic="menu"></button>
+        <label class="search">
+          <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2.500l2.300 6.200 6.200 2.300-6.200 2.300-2.300 6.200-2.300-6.200L3.500 11l6.200-2.300z"/></svg></span>
+          <input type="search" id="search" placeholder="Search candidates, skills or flags…" aria-label="Search candidates, skills or flags" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="topbar-side">
+          <button class="btn" id="weights-btn" type="button" aria-expanded="false" aria-controls="inspector" hidden><span data-ic="sliders"></span><span class="label">Weights</span></button>
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme" title="Switch theme" data-ic="theme"></button>
+          <a class="btn dark" id="new-btn" href="#/setup"><span data-ic="plus"></span><span class="label">New screening</span></a>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <main class="content" id="content">
+          <p class="error" id="error" role="alert" hidden></p>
+
+          <section class="view" id="view-setup" aria-label="New screening" hidden>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">New screening</h1>
+                <p class="page-sub">Choose a job, add CVs and set how they are scored. A sample job is loaded to start from.</p>
+              </div>
+            </div>
+
+            <div class="setup" id="setup-grid">
+              <section class="card" id="job-card">
+                <h2><span class="step">1</span>Job description</h2>
+                <label class="field-label" for="job-select">Start from a sample or paste your own</label>
+                <select id="job-select"></select>
+                <textarea id="job-text" rows="10" spellcheck="false" placeholder="Paste the job description here"></textarea>
+
+                <div class="field-head">
+                  <span class="field-label">Required skills <span id="req-count"></span></span>
+                  <span class="muted" id="req-years"></span>
+                </div>
+                <div class="chips" id="req-chips"></div>
+                <div class="add-row">
+                  <select id="skill-add" aria-label="Add a required skill"></select>
+                </div>
+                <p class="hint">Detected from the text with a skill dictionary. Remove what is not essential: the dictionary cannot tell "Tableau or Power BI" from "both".</p>
+              </section>
+
+              <section class="card" id="cv-card">
+                <h2><span class="step">2</span>CVs</h2>
+                <label class="dropzone" id="dropzone" for="file-input">
+                  <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt,.md">
+                  <b>Drop CVs here or choose files</b>
+                  <span>PDF, Word (.docx) or text, up to 5 MB each</span>
+                </label>
+                <ul class="file-list" id="file-list"></ul>
+              </section>
+
+              <section class="card" id="scoring-card">
+                <h2><span class="step">3</span>How to score</h2>
+                <label class="switch-row">
+                  <span>
+                    <b>Blind mode</b>
+                    <span class="hint">Name, contact details, age, nationality and gendered words are removed before scoring.</span>
+                  </span>
+                  <input type="checkbox" id="blind" class="switch" checked>
+                </label>
+                <div class="weights" id="weights"></div>
+                <button class="link-btn" id="reset-weights" type="button">Reset weights</button>
+              </section>
+            </div>
+
+            <div class="run-bar">
+              <p id="run-summary">Loading…</p>
+              <button class="primary" id="run-btn" type="button">Screen CVs</button>
+            </div>
+          </section>
+
+          <section class="view" id="view-settings" aria-label="Settings" hidden>
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">Settings</h1>
+                <p class="page-sub">Scoring runs on this computer and needs no key. An API key only turns on the written LLM assessment and the LLM name test.</p>
+              </div>
+            </div>
+
+            <div class="settings">
+              <section class="card">
+                <h2>LLM API key</h2>
+                <div class="inner key-status" id="key-status"><i></i><div><b>Checking…</b></div></div>
+
+                <form id="key-form" autocomplete="off">
+                  <label class="field-label" for="key-provider">Provider</label>
+                  <select id="key-provider"></select>
+                  <p class="hint">No key yet? <a id="key-link" href="#" target="_blank" rel="noopener noreferrer">Get a free one</a> (opens the provider's site).</p>
+
+                  <label class="field-label" for="key-input">New API key</label>
+                  <div class="key-row">
+                    <input class="text-input" type="password" id="key-input" name="llm-key" placeholder="Paste the key here" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                    <button class="btn" type="button" id="key-show" aria-pressed="false">Show</button>
+                  </div>
+                  <p class="hint">The key is checked with the provider first. If it works it is saved to the <code>.env</code> file in the project folder and used straight away, with no restart.</p>
+
+                  <div class="inline-controls">
+                    <button class="btn dark" type="submit" id="key-save">Check and save</button>
+                    <button class="btn" type="button" id="key-remove" hidden>Remove key</button>
+                  </div>
+                  <p class="notice" id="key-msg" role="status" hidden></p>
+                </form>
+              </section>
+
+              <section class="card">
+                <h2>How the key is used</h2>
+                <div class="prose"><ul>
+                  <li><b>Only for the LLM features.</b> The ranking, the talent map and the name-swap audit run on this computer without it.</li>
+                  <li><b>Kept on this computer.</b> The key is stored in <code>.env</code> and sent only to the provider you pick. The app never shows it again in full, only its last four characters.</li>
+                  <li><b>One provider at a time.</b> Saving a key switches the app to that provider. Keys saved for other providers stay in <code>.env</code>.</li>
+                  <li><b>Free tiers.</b> A provider may use what you send to improve its models. Keep blind mode on, and do not send real applicants' CVs to a free tier.</li>
+                </ul></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="results" id="results" aria-live="polite"></section>
+        </main>
+
+        <aside class="inspector" id="inspector" aria-label="How to score" hidden>
+          <div class="inspector-head">
+            <h2>How to score</h2>
+            <button class="icon-btn" id="inspector-close" type="button" aria-label="Close the scoring panel" data-ic="close"></button>
+          </div>
+          <p class="hint">Changes apply to the results straight away.</p>
+          <div id="inspector-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
